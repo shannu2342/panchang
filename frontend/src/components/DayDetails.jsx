@@ -21,6 +21,8 @@ const MONTH_VIEW_SHARED_BORDER = "1.5px solid rgba(255, 183, 77, 0.4)";
 const MONTH_VIEW_HEADING_COLOR = "#FFE4B5";
 const MONTH_VIEW_CONTENT_COLOR = "#08C849";
 const MONTH_VIEW_TIME_COLOR = "#8FD7FF";
+const MONTH_VIEW_SECTION_TITLE_COLOR = "#FFD700";
+const MONTH_VIEW_SECTION_TITLE_SHADOW = "0 0 10px rgba(255, 215, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.45)";
 
 // GLOBAL singleton to prevent multiple component instances from duplicating speech
 const globalSpeechState = {
@@ -1332,7 +1334,7 @@ export default function DayDetails({
                 )}
               </div>
               <div className="text-xs sm:text-sm font-medium">
-                <span className="month-view-value-text" style={{ color: MONTH_VIEW_CONTENT_COLOR }}>{formattedDate} </span>
+                <span className="month-view-header-date month-view-value-text" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF" }}>{formattedDate} </span>
                 <span className="month-view-time-text whitespace-nowrap" style={{ color: MONTH_VIEW_TIME_COLOR }}>{displayedHeaderTime}</span>
               </div>
             </div>
@@ -1589,10 +1591,23 @@ export default function DayDetails({
               boxShadow: "0 0 15px rgba(255, 140, 50, 0.4), inset 0 0 10px rgba(255, 200, 100, 0.1)",
             }}
           >
-            <span className="text-base" style={{ color: "var(--tc-label)", WebkitTextFillColor: "var(--tc-label)" }}>✦</span>
+            <span
+              className="text-base font-black"
+              style={{
+                color: MONTH_VIEW_SECTION_TITLE_COLOR,
+                WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
+                textShadow: MONTH_VIEW_SECTION_TITLE_SHADOW,
+              }}
+            >
+              ✦
+            </span>
             <h3
-              className="month-view-section-title auspicious-timings-title text-xs sm:text-sm font-bold uppercase tracking-wide"
-              style={{ color: "var(--tc-label)", WebkitTextFillColor: "var(--tc-label)" }}
+              className="month-view-section-title auspicious-timings-title text-xs sm:text-sm font-black uppercase tracking-wide"
+              style={{
+                color: MONTH_VIEW_SECTION_TITLE_COLOR,
+                WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
+                textShadow: MONTH_VIEW_SECTION_TITLE_SHADOW,
+              }}
             >
               {translations.auspiciousTimings || "Auspicious Timings"}
             </h3>
@@ -1978,11 +1993,22 @@ function SectionCard({ title, icon, children, variant }) {
             : "0 0 15px rgba(255, 140, 50, 0.4), inset 0 0 10px rgba(255, 200, 100, 0.1)",
         }}
       >
-        <span className="month-view-section-icon text-base">{icon}</span>
-        <h3
-          className="month-view-section-title text-xs sm:text-sm font-bold uppercase tracking-wide"
+        <span
+          className="month-view-section-icon text-base font-black"
           style={{
-            color: MONTH_VIEW_HEADING_COLOR,
+            color: MONTH_VIEW_SECTION_TITLE_COLOR,
+            WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
+            textShadow: MONTH_VIEW_SECTION_TITLE_SHADOW,
+          }}
+        >
+          {icon}
+        </span>
+        <h3
+          className="month-view-section-title text-xs sm:text-sm font-black uppercase tracking-wide"
+          style={{
+            color: MONTH_VIEW_SECTION_TITLE_COLOR,
+            WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
+            textShadow: MONTH_VIEW_SECTION_TITLE_SHADOW,
           }}
         >
           {title}

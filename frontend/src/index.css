@@ -242,8 +242,8 @@ body {
 }
 
 .app-white-text .home-page .home-date-text {
-  color: #E2C24A !important;
-  -webkit-text-fill-color: #E2C24A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .app-white-text .home-page .home-time-text {
@@ -279,8 +279,8 @@ body {
 }
 
 .app-white-text .home-page .home-panchang-range .range-date-highlight {
-  color: var(--tc-label) !important;
-  -webkit-text-fill-color: var(--tc-label) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .app-white-text .home-page .home-panchang-range .range-time-highlight {
@@ -365,6 +365,11 @@ body {
   -webkit-text-fill-color: var(--tc-value) !important;
 }
 
+.month-view-page .month-view-header-date {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
 .month-view-page .month-view-sidebar-value {
   color: var(--tc-value) !important;
   -webkit-text-fill-color: var(--tc-value) !important;
@@ -376,8 +381,8 @@ body {
 }
 
 .month-view-page .range-date-highlight {
-  color: var(--tc-label) !important;
-  -webkit-text-fill-color: var(--tc-label) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .month-view-page .range-separator-highlight {

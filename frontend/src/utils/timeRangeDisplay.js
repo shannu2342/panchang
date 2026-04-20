@@ -84,7 +84,7 @@ export function formatDateLabelFromIso(value) {
 
   const monthName = resolveMonthLabel(parts.month);
   if (!monthName) return "";
-  return `${monthName} ${parts.day}, ${parts.year}`;
+  return `${parts.day} ${monthName}, ${parts.year}`;
 }
 
 export function formatTimeLabelFromIso(value) {
@@ -100,10 +100,10 @@ export function getRangeDisplayParts(startIso, endIso, referenceDate, monthNames
   const endParts = referenceParts || parseIsoParts(endIso);
   const startParts = endParts ? addDays(endParts, -1) : parseIsoParts(startIso);
   const startDate = startParts
-    ? `${resolveMonthLabel(startParts.month, monthNames, monthNamesShort)} ${startParts.day}, ${startParts.year}`.trim()
+    ? `${startParts.day} ${resolveMonthLabel(startParts.month, monthNames, monthNamesShort)}, ${startParts.year}`.trim()
     : "";
   const endDate = endParts
-    ? `${resolveMonthLabel(endParts.month, monthNames, monthNamesShort)} ${endParts.day}, ${endParts.year}`.trim()
+    ? `${endParts.day} ${resolveMonthLabel(endParts.month, monthNames, monthNamesShort)}, ${endParts.year}`.trim()
     : formatDateLabelFromIso(endIso);
 
   return {

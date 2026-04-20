@@ -27,6 +27,7 @@ const VIEW_STATE_KEY = "panchang:current-view";
 const ALARM_STORAGE_KEY = "panchangAlarmSettings";
 const PANCHANG_RETURN_KEY = "panchang:return-to-panel";
 const REMINDER_TIME_OPTIONS = [15, 30, 60, 90, 120];
+const THICK_YELLOW = "#FFD700";
 
 const WEEKDAY_AUDIO_FILES = {
   Sunday: "/audio/Sunday.mp3",
@@ -253,10 +254,10 @@ function Tile({ to, icon, title, subtitle, onClick }) {
       <div
         className="home-tile-icon mx-auto mb-1.5 inline-flex items-center justify-center"
         style={{
-          color: "var(--tc-label)",
+          color: THICK_YELLOW,
         }}
       >
-        <UiIcon name={icon} size={20} />
+        <UiIcon name={icon} size={20} color={THICK_YELLOW} />
       </div>
       <div
         className="home-tile-title text-[13px] font-extrabold leading-tight"
@@ -1002,7 +1003,7 @@ export default function HomePage() {
               aria-label="Open language selector"
             >
               <span>{String(language || "").toUpperCase()}</span>
-              <UiIcon name="chevronDown" size={12} />
+              <UiIcon name="chevronDown" size={12} color={THICK_YELLOW} />
             </button>
             <Link
               to="/settings"
@@ -1013,7 +1014,7 @@ export default function HomePage() {
                 textShadow: "0 1px 3px rgba(0, 0, 0, 0.3)",
                 border: "1.5px solid rgba(255, 183, 77, 0.4)",
               }}
-              aria-label="Settings"><UiIcon name="settings" size={16} /></Link>
+              aria-label="Settings"><UiIcon name="settings" size={16} color={THICK_YELLOW} /></Link>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -1025,7 +1026,7 @@ export default function HomePage() {
                 border: "1.5px solid rgba(255, 183, 77, 0.4)",
               }}
               aria-label="Open menu"
-            ><UiIcon name="menu" size={16} /></button>
+            ><UiIcon name="menu" size={16} color={THICK_YELLOW} /></button>
           </div>
         </header>
 
@@ -1061,7 +1062,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="text-xs sm:text-sm font-medium">
-                  <span className="home-date-text whitespace-nowrap" style={{ color: "#27c766" }}>{formattedDateDay} {formattedMonth} {formattedYear}</span>
+                  <span className="home-date-text whitespace-nowrap" style={{ color: "#FFFFFF" }}>{formattedMonth}, {formattedYear}</span>
                   <span className="home-time-text ml-1 whitespace-nowrap" style={{ color: "#87CEFA" }}>, {formattedTime}</span>
                 </div>
               </div>
@@ -1238,7 +1239,7 @@ export default function HomePage() {
                     boxShadow: "none",
                   }}
                 >
-                  <UiIcon name="arrowLeft" size={14} /> {t?.back || "Back"}
+                  <UiIcon name="arrowLeft" size={14} color={THICK_YELLOW} /> {t?.back || "Back"}
                 </button>
                 <div
                   className="text-base font-black uppercase tracking-wide"
@@ -1301,12 +1302,11 @@ export default function HomePage() {
               aria-hidden="true"
               className="absolute right-3 top-1/2 -translate-y-1/2 transition-transform duration-200"
               style={{
-                color: "#FFE11A",
+                color: THICK_YELLOW,
                 transform: isHoroscopeOpen ? "rotate(180deg)" : "rotate(0deg)",
-                textShadow: "0 1px 2px rgba(0, 0, 0, 0.2)",
               }}
             >
-              <UiIcon name="chevronDown" size={12} />
+              <UiIcon name="chevronDown" size={12} color={THICK_YELLOW} />
             </span>
           </button>
         </div>
@@ -1336,12 +1336,11 @@ export default function HomePage() {
               aria-hidden="true"
               className="absolute right-3 top-1/2 -translate-y-1/2 transition-transform duration-200"
               style={{
-                color: "#FFE11A",
+                color: THICK_YELLOW,
                 transform: isAlarmPopupOpen ? "rotate(180deg)" : "rotate(0deg)",
-                textShadow: "0 1px 2px rgba(0, 0, 0, 0.2)",
               }}
             >
-              <UiIcon name="chevronDown" size={12} />
+              <UiIcon name="chevronDown" size={12} color={THICK_YELLOW} />
             </span>
           </button>
         </div>
@@ -1531,49 +1530,49 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => navigate("/compass")}
-              className="rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
+              className="flex flex-col items-center justify-center rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
               style={{
                 color: "#FFE11A",
                 textShadow: "0 1px 2px rgba(0, 0, 0, 0.3)",
               }}
             >
-              <div className="inline-flex items-center justify-center"><UiIcon name="compass" size={18} color="#FFFFFF" /></div>
+              <div className="mb-1 inline-flex items-center justify-center"><UiIcon name="compass" size={18} color="#FFFFFF" /></div>
               <span className="home-highlight-text">{t.compass || "Compass"}</span>
             </button>
             <button
               type="button"
               onClick={() => navigate("/sankalp-mantra")}
-              className="rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
+              className="flex flex-col items-center justify-center rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
               style={{
                 color: "#FFE11A",
                 textShadow: "0 1px 2px rgba(0, 0, 0, 0.3)",
               }}
             >
-              <div className="inline-flex items-center justify-center"><UiIcon name="sankalp" size={18} color="#FFFFFF" /></div>
+              <div className="mb-1 inline-flex items-center justify-center"><UiIcon name="sankalp" size={18} color="#FFFFFF" /></div>
               <span className="home-highlight-text">{t.sankalp || "Sankalp"}</span>
             </button>
             <button
               type="button"
               onClick={() => navigate("/ring-bell")}
-              className="rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
+              className="flex flex-col items-center justify-center rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
               style={{
                 color: "#FFE11A",
                 textShadow: "0 1px 2px rgba(0, 0, 0, 0.3)",
               }}
             >
-              <div className="inline-flex items-center justify-center"><UiIcon name="bell" size={18} color="#FFFFFF" /></div>
+              <div className="mb-1 inline-flex items-center justify-center"><UiIcon name="bell" size={18} color="#FFFFFF" /></div>
               <span className="home-highlight-text">{t.ringBellTitle || "Ring Bell"}</span>
             </button>
             <button
               type="button"
               onClick={() => navigate("/about")}
-              className="rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
+              className="flex flex-col items-center justify-center rounded-xl py-2 text-[10px] font-bold transition-all duration-200 hover:bg-[rgba(255,224,130,0.15)]"
               style={{
                 color: "#FFE11A",
                 textShadow: "0 1px 2px rgba(0, 0, 0, 0.3)",
               }}
             >
-              <div className="inline-flex items-center justify-center"><UiIcon name="about" size={18} color="#FFFFFF" /></div>
+              <div className="mb-1 inline-flex items-center justify-center"><UiIcon name="about" size={18} color="#FFFFFF" /></div>
               <span className="home-highlight-text">{t.about || "About"}</span>
             </button>
           </section>
