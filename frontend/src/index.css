@@ -360,6 +360,13 @@ body {
   -webkit-text-fill-color: var(--tc-label) !important;
 }
 
+.month-view-page .month-view-section-title.month-view-white-section-title,
+.month-view-page .month-view-section-icon.month-view-white-section-icon,
+.month-view-page .month-view-section-title.auspicious-timings-title.month-view-white-section-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
 .month-view-page .month-view-value-text {
   color: var(--tc-value) !important;
   -webkit-text-fill-color: var(--tc-value) !important;

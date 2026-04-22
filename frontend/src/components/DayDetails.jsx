@@ -12,7 +12,7 @@ import {
   normalizeSpeechTimeRange,
   isAuspiciousMuhurta,
 } from "../utils/speechTemplates";
-import { speakCloud, stopSpeech } from "../utils/cloudSpeech";
+import { preloadTTS, speakCloud, stopSpeech } from "../utils/cloudSpeech";
 import { postFlutterMessage } from "../utils/flutterBridge";
 
 
@@ -21,8 +21,8 @@ const MONTH_VIEW_SHARED_BORDER = "1.5px solid rgba(255, 183, 77, 0.4)";
 const MONTH_VIEW_HEADING_COLOR = "#FFE4B5";
 const MONTH_VIEW_CONTENT_COLOR = "#08C849";
 const MONTH_VIEW_TIME_COLOR = "#8FD7FF";
-const MONTH_VIEW_SECTION_TITLE_COLOR = "#FFD700";
-const MONTH_VIEW_SECTION_TITLE_SHADOW = "0 0 10px rgba(255, 215, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.45)";
+const MONTH_VIEW_SECTION_TITLE_COLOR = "#FFFFFF";
+const MONTH_VIEW_SECTION_TITLE_SHADOW = "0 0 10px rgba(255, 255, 255, 0.65), 0 1px 2px rgba(0, 0, 0, 0.45)";
 
 // GLOBAL singleton to prevent multiple component instances from duplicating speech
 const globalSpeechState = {
@@ -859,6 +859,51 @@ export default function DayDetails({
   const vAmrit = v("Amrit Kalam");
   const vVarjyam = v("Varjyam");
 
+  useEffect(() => {
+    if (!voiceEnabled) return;
+    if (!day) return;
+
+    const entries = [
+      { key: "Amrit Kalam", value: vAmrit },
+      { key: "Abhijit", value: vAbhijit },
+      { key: "Rahu Kalam", value: vRahu },
+      { key: "Yamaganda", value: vYamaganda },
+      { key: "Gulikai Kalam", value: vGulikai },
+      { key: "Dur Muhurtam", value: vDur },
+      { key: "Varjyam", value: vVarjyam },
+    ]
+      .filter((entry) => entry.value && entry.value !== "-")
+      .map((entry) => {
+        const text = buildMuhurtaTimingSpeech({
+          language,
+          key: entry.key,
+          value: entry.value,
+        });
+        return text
+          ? {
+              text,
+              language,
+            }
+          : null;
+      })
+      .filter(Boolean);
+
+    if (!entries.length) return;
+
+    void preloadTTS(entries);
+  }, [
+    day,
+    language,
+    voiceEnabled,
+    vAmrit,
+    vAbhijit,
+    vRahu,
+    vYamaganda,
+    vGulikai,
+    vDur,
+    vVarjyam,
+  ]);
+
   const formattedDate = `${monthName}, ${year}`;
   const headerTime = clockTimeZone ? formatIsoDateTime(headerNow.toISOString()) : headerNow.toLocaleTimeString("en-US", {
     hour: "numeric",
@@ -1527,6 +1572,8 @@ export default function DayDetails({
           title={translations.sunMoonTimings || "Sun & Moon Timings"}
           icon="☀"
           variant="sunmoon"
+          titleClassName="month-view-white-section-title"
+          iconClassName="month-view-white-section-icon"
         >
           <div className="grid grid-cols-2 gap-2">
             <TimeBox
@@ -1557,6 +1604,8 @@ export default function DayDetails({
           title={translations.panchangElements || "Panchang Elements"}
           icon="✦"
           variant="panchang"
+          titleClassName="month-view-white-section-title"
+          iconClassName="month-view-white-section-icon"
         >
           <InfoRow
             label={translations.nakshatra || "Nakshatra"}
@@ -1592,7 +1641,7 @@ export default function DayDetails({
             }}
           >
             <span
-              className="text-base font-black"
+              className="month-view-white-section-icon text-base font-black"
               style={{
                 color: MONTH_VIEW_SECTION_TITLE_COLOR,
                 WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
@@ -1602,7 +1651,7 @@ export default function DayDetails({
               ✦
             </span>
             <h3
-              className="month-view-section-title auspicious-timings-title text-xs sm:text-sm font-black uppercase tracking-wide"
+              className="month-view-section-title auspicious-timings-title month-view-white-section-title text-xs sm:text-sm font-black uppercase tracking-wide"
               style={{
                 color: MONTH_VIEW_SECTION_TITLE_COLOR,
                 WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
@@ -1656,6 +1705,8 @@ export default function DayDetails({
             title={translations.inauspiciousTimings || "Inauspicious Timings"}
             icon="⚠️"
             variant="inauspicious"
+            titleClassName="month-view-white-section-title"
+            iconClassName="month-view-white-section-icon"
           >
             {vRahu !== "-" && (
               <DangerBox
@@ -1934,7 +1985,7 @@ export default function DayDetails({
 // ========== COMPONENT HELPERS ==========
 
 
-function SectionCard({ title, icon, children, variant }) {
+function SectionCard({ title, icon, children, variant, titleClassName = "", iconClassName = "" }) {
   const isPanchang = variant === "panchang";
   const isSunMoon = variant === "sunmoon";
   const isInauspicious = variant === "inauspicious";
@@ -1994,7 +2045,7 @@ function SectionCard({ title, icon, children, variant }) {
         }}
       >
         <span
-          className="month-view-section-icon text-base font-black"
+          className={`month-view-section-icon text-base font-black ${iconClassName}`.trim()}
           style={{
             color: MONTH_VIEW_SECTION_TITLE_COLOR,
             WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,
@@ -2004,7 +2055,7 @@ function SectionCard({ title, icon, children, variant }) {
           {icon}
         </span>
         <h3
-          className="month-view-section-title text-xs sm:text-sm font-black uppercase tracking-wide"
+          className={`month-view-section-title text-xs sm:text-sm font-black uppercase tracking-wide ${titleClassName}`.trim()}
           style={{
             color: MONTH_VIEW_SECTION_TITLE_COLOR,
             WebkitTextFillColor: MONTH_VIEW_SECTION_TITLE_COLOR,

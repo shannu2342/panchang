@@ -1,20 +1,24 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import PageShell from "./PageShell";
 import { useLanguage } from "../hooks/useLanguage";
 import { translations } from "../translations";
+import { speakCloud, stopSpeech } from "../utils/cloudSpeech";
 
 const MANTRAS = [
   {
     title: "Sankalpa (short)",
     text: "ॐ तत्सत् अद्य मम उपात्त समस्त दुरितक्षयद्वारा श्री परमेश्वर प्रीत्यर्थं शुभकृत्यं करिष्ये।",
+    meaningTe: "ఈ రోజున నేను అన్ని పాపక్షయానికి, శ్రీ పరమేశ్వరుని ప్రీతికోసం, శుభ కార్యాన్ని భక్తితో చేయాలని సంకల్పిస్తున్నాను.",
   },
   {
     title: "Ganapati",
     text: "ॐ गं गणपतये नमः।",
+    meaningTe: "ఓం, గణపతి దేవునికి నమస్కారం.",
   },
   {
     title: "Saraswati",
     text: "ॐ ऐं सरस्वत्यै नमः।",
+    meaningTe: "ఓం, సరస్వతీ దేవికి నమస్కారం.",
   },
 ];
 
@@ -52,67 +56,29 @@ export default function SankalpMantraPage() {
   const { language } = useLanguage();
   const t = translations[language] || translations.en;
   const [activeMantra, setActiveMantra] = useState("");
-  const voicesRef = useRef([]);
-  const [voicesVersion, setVoicesVersion] = useState(0);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
-
-    const synth = window.speechSynthesis;
-    const loadVoices = () => {
-      voicesRef.current = synth.getVoices();
-      setVoicesVersion((v) => v + 1);
-    };
-
-    loadVoices();
-    synth.addEventListener("voiceschanged", loadVoices);
-    return () => {
-      synth.cancel();
-      synth.removeEventListener("voiceschanged", loadVoices);
-    };
-  }, []);
-
-  const bestVoice = useMemo(() => {
-    void voicesVersion;
-    const voices = voicesRef.current || [];
-    return (
-      voices.find((v) => /^hi[-_]/i.test(v.lang)) ||
-      voices.find((v) => /^en[-_]IN/i.test(v.lang)) ||
-      voices[0] ||
-      null
-    );
-  }, [voicesVersion]);
 
   const stopSpeaking = () => {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
+    stopSpeech();
     setActiveMantra("");
   };
 
-  const speakMantra = (mantra) => {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
-    const synth = window.speechSynthesis;
-
-    if (activeMantra === mantra.title && synth.speaking) {
+  const speakMantra = async (mantra) => {
+    if (activeMantra === mantra.title) {
       stopSpeaking();
       return;
     }
 
-    synth.cancel();
+    stopSpeech();
+    setActiveMantra(mantra.title);
 
-    // Small delay improves reliability in some mobile webviews after cancel().
-    setTimeout(() => {
-      const utterance = new SpeechSynthesisUtterance(mantra.text);
-      if (bestVoice) utterance.voice = bestVoice;
-      utterance.lang = bestVoice?.lang || "en-IN";
-      utterance.rate = 0.78;
-      utterance.pitch = 0.82;
-      utterance.volume = 1;
-      utterance.onstart = () => setActiveMantra(mantra.title);
-      utterance.onend = () => setActiveMantra("");
-      utterance.onerror = () => setActiveMantra("");
-      synth.speak(utterance);
-    }, 70);
+    try {
+      await speakCloud(mantra.text, "hi", `${mantra.title}:sanskrit`);
+      if (mantra.meaningTe) {
+        await speakCloud(mantra.meaningTe, "te", `${mantra.title}:telugu-meaning`);
+      }
+    } finally {
+      setActiveMantra("");
+    }
   };
 
   return (
@@ -142,6 +108,10 @@ export default function SankalpMantraPage() {
               </button>
             </div>
             <div className="mt-2 whitespace-pre-wrap text-base text-amber-50">{m.text}</div>
+            <div className="mt-2 whitespace-pre-wrap text-sm leading-6 text-amber-100/90">
+              <span className="font-black">తెలుగు అర్థం: </span>
+              {m.meaningTe}
+            </div>
           </section>
         ))}
       </div>
